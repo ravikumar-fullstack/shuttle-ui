@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Station Shuttle Services</title>
+
+<style>
+
+:root {
+    --red: #f01818;
+    --green: #00c95a;
+    --lime: #00e860;
+    --blue: #17a8e8;
+    --dark: #222;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--dark);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+    width: min(100%, 760px);
+    margin: auto;
+    min-height: 100vh;
+    padding: 38px 30px 55px;
+}
+
+/* HEADER */
+
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto 62px;
+    gap: 18px;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 900;
+    font-size: 29px;
+    line-height: 1;
+}
+
+.train {
+    font-size: 50px;
+}
+
+.booking {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.logout {
+    height: 60px;
+    border: 0;
+    border-radius: 8px;
+    background: #f10e0e;
+    color: white;
+    font-size: 34px;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* NAME PAGE */
+
+.nameWrap {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nameCard {
+    width: 100%;
+    max-width: 540px;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    padding: 34px;
+    box-shadow: 0 8px 24px #00000014;
+}
+
+.nameCard h2 {
+    font-size: 29px;
+    margin: 0 0 10px;
+}
+
+.nameCard p {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.nameInput {
+    width: 100%;
+    height: 58px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 0 16px;
+    font-size: 19px;
+}
+
+.nameInput:focus {
+    border-color: var(--green);
+    outline: none;
+}
+
+.primary {
+    width: 100%;
+    height: 58px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--green);
+    color: white;
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.error {
+    min-height: 20px;
+    margin-top: 9px;
+    color: var(--red);
+    font-size: 14px;
+}
+
+/* SHUTTLE SELECTION */
+
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 55px 0 40px;
+    color: #999;
+    font-size: 28px;
+}
+
+.tabs .on {
+    border: 3px solid #0aad55;
+    color: #0aad55;
+    border-radius: 40px;
+    padding: 13px 38px;
+}
+
+.route {
+    padding: 0 42px 27px;
+    border-bottom: 2px solid #ccc;
+}
+
+.r {
+    display: grid;
+    grid-template-columns: 78px 22px 1fr 28px;
+    align-items: center;
+    margin: 19px 0;
+}
+
+.dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+
+.green {
+    background: #00e65c;
+}
+
+.red {
+    background: red;
+}
+
+.place {
+    font-size: 20px;
+}
+
+.pin {
+    font-size: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 48px;
+    margin-top: 31px;
+}
+
+.slot {
+    height: 205px;
+    background: white;
+    border: 1px solid #d7d7d7;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.slot:hover {
+    transform: scale(1.04);
+    border-color: var(--green);
+    box-shadow: 0 5px 15px #0002;
+}
+
+.service {
+    height: 30px;
+    padding-top: 7px;
+    background: var(--blue);
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.regular .service {
+    background: #67645f;
+}
+
+.stime {
+    margin-top: 14px;
+    color: #aaa;
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.scode {
+    color: #aaa;
+    font-size: 65px;
+    font-weight: 900;
+}
+
+/* TICKET */
+
+.title {
+    text-align: center;
+    color: #666;
+    font-size: 27px;
+    margin: 64px 0 42px;
+}
+
+.shell {
+    background: white;
+    padding: 27px 20px;
+    filter: drop-shadow(0 7px 12px #0002);
+}
+
+.ticket {
+    position: relative;
+    min-height: 470px;
+    border: 2px dashed #ccc;
+    padding: 36px 31px;
+    overflow: hidden;
+}
+
+.booked {
+    font-size: 29px;
+    font-weight: 900;
+    line-height: 1.15;
+    width: 58%;
+}
+
+.help {
+    font-size: 20px;
+    color: #777;
+    line-height: 1.55;
+    width: 58%;
+    margin-top: 22px;
+}
+
+.badge {
+    position: absolute;
+    right: 27px;
+    top: 52px;
+    width: 138px;
+    height: 132px;
+    border-radius: 7px;
+    background: var(--lime);
+    color: white;
+    text-align: center;
+    font-weight: 900;
+    padding-top: 17px;
+}
+
+.badge .tm {
+    font-size: 21px;
+}
+
+.badge .code {
+    font-size: 55px;
+}
+
+.note {
+    text-align: center;
+    color: #df1d1d;
+    font-size: 18px;
+    line-height: 1.45;
+    margin: 28px 0 34px;
+}
+
+.view {
+    width: 100%;
+    height: 94px;
+    border: 0;
+    border-radius: 7px;
+    background: #00b954;
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.view small {
+    display: block;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.cancel {
+    width: 100%;
+    height: 74px;
+    margin-top: 69px;
+    border: 2px solid #e21d1d;
+    border-radius: 8px;
+    background: white;
+    color: #e21d1d;
+    font-size: 21px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.foot {
+    text-align: center;
+    color: #e21d1d;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-top: 48px;
+}
+
+/* LIVE TICKET */
+
+.check {
+    width: 62px;
+    height: 62px;
+    margin: 15px auto 0;
+    border-radius: 50%;
+    background: #00c95a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 900;
+}
+
+.liveInfo {
+    margin-top: 105px;
+}
+
+.label {
+    color: #aaa;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.name {
+    font-size: 31px;
+    font-weight: 900;
+    margin: 4px 0 30px;
+    overflow-wrap: anywhere;
+}
+
+.num {
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.trip {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.expires {
+    color: red;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.liveBadge {
+    top: 315px;
+}
+
+.liveRoute {
+    margin: 55px -31px -36px;
+    padding: 36px 34px 20px;
+    border-top: 2px dashed #ccc;
+}
+
+.overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #000d;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: red;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.5;
+}
+
+.expired .overlay {
+    display: flex;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .app {
+        padding: 28px 18px 45px;
+    }
+
+    .header {
+        grid-template-columns: 1fr auto 49px;
+        gap: 9px;
+    }
+
+    .brand {
+        font-size: 20px;
+        gap: 7px;
+    }
+
+    .train {
+        font-size: 39px;
+    }
+
+    .booking {
+        font-size: 11px;
+    }
+
+    .logout {
+        height: 49px;
+        font-size: 27px;
+    }
+
+    .nameCard {
+        padding: 26px 21px;
+    }
+
+    .tabs {
+        font-size: 21px;
+        margin: 45px 0 34px;
+    }
+
+    .tabs .on {
+        padding: 10px 25px;
+    }
+
+    .route {
+        padding: 0 18px 22px;
+    }
+
+    .r {
+        grid-template-columns: 62px 20px 1fr 25px;
+    }
+
+    .place {
+        font-size: 17px;
+    }
+
+    .grid {
+        gap: 14px 25px;
+    }
+
+    .slot {
+        height: 174px;
+    }
+
+    .service {
+        font-size: 10px;
+        height: 26px;
+    }
+
+    .stime {
+        font-size: 19px;
+    }
+
+    .scode {
+        font-size: 53px;
+    }
+
+    .title {
+        margin: 54px 0 38px;
+    }
+
+    .shell {
+        padding: 21px 13px;
+    }
+
+    .ticket {
+        padding: 28px 21px;
+    }
+
+    .booked {
+        font-size: 23px;
+    }
+
+    .help {
+        font-size: 16px;
+    }
+
+    .badge {
+        right: 18px;
+        width: 118px;
+        height: 118px;
+    }
+
+    .badge .tm {
+        font-size: 18px;
+    }
+
+    .badge .code {
+        font-size: 49px;
+    }
+
+    .note {
+        font-size: 15px;
+    }
+
+    .liveInfo {
+        margin-top: 92px;
+    }
+
+    .name {
+        font-size: 24px;
+    }
+
+    .num {
+        font-size: 23px;
+    }
+
+    .liveBadge {
+        top: 280px;
+    }
+
+    .overlay {
+        font-size: 26px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="brand">
+    <div class="train">🚆</div>
+    <div>
+        STATION<br>
+        SHUTTLE<br>
+        SERVICE
+    </div>
+</div>
+
+<div class="booking">
+    BOOKING FOR:<br>
+    <span id="todayTop"></span>
+</div>
+
+<button class="logout" id="logoutBtn" title="Logout">
+    ⇥
+</button>
+
+</header>
+
+
+<!-- NAME PAGE -->
+
+<section id="namePage" class="page active">
+
+<div class="nameWrap">
+
+<div class="nameCard">
+
+<h2>Enter Your Name</h2>
+
+<p>Enter the passenger name to continue.</p>
+
+<input
+    id="nameInput"
+    class="nameInput"
+    maxlength="60"
+    autocomplete="name"
+    placeholder="Enter full name"
+>
+
+<div id="error" class="error"></div>
+
+<button id="continueBtn" class="primary">
+    CONTINUE
+</button>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- SHUTTLE SELECTION -->
+
+<section id="slotsPage" class="page">
+
+<div class="tabs">
+    <span>BORIVALI</span>
+    <span>DAHISAR</span>
+    <span class="on">THANE</span>
+</div>
+
+<div class="route">
+
+<div class="r">
+    <span>PICKUP</span>
+    <i class="dot green"></i>
+    <b class="place">GCorp, Thane</b>
+    <span class="pin">⌖</span>
+</div>
+
+<div class="r">
+    <span>DROP</span>
+    <i class="dot red"></i>
+    <b class="place">Thane E Stn.</b>
+    <span class="pin">⌖</span>
+</div>
+
+</div>
+
+<div id="grid" class="grid"></div>
+
+</section>
+
+
+<!-- BOOKED PAGE -->
+
+<section id="bookedPage" class="page">
+
+<h2 class="title">TICKET</h2>
+
+<div class="shell">
+
+<div class="ticket">
+
+<div class="booked">
+    Your ticket has been<br>
+    booked in...
+</div>
+
+<div class="help">
+    To view your ticket, please click on the
+    <b>VIEW TICKET</b> button below.
+</div>
+
+<div class="badge">
+
+<div id="bookTime" class="tm"></div>
+<div id="bookCode" class="code"></div>
+
+</div>
+
+<div class="note">
+    Note: Your ticket can be viewed for only
+    10 seconds after the button is clicked.
+    VIEW TICKET button to be clicked by
+    Security personnel only!
+</div>
+
+<button id="viewBtn" class="view">
+    VIEW TICKET
+    <small>
+        at <span id="viewAt"></span>
+    </small>
+</button>
+
+</div>
+</div>
+
+<button class="cancel" id="cancelBooked">
+    CANCEL TRIP
+</button>
+
+<div class="foot">
+    Cancellation of tickets is allowed only up to
+    30 minutes before the start time.<br>
+    Users cannot make a new booking until the
+    existing booking is cancelled.<br>
+    For any issues, please contact support.
+</div>
+
+</section>
+
+
+<!-- LIVE TICKET -->
+
+<section id="livePage" class="page">
+
+<h2 class="title">TICKET</h2>
+
+<div class="shell">
+
+<div id="liveTicket" class="ticket">
+
+<div class="check">✓</div>
+
+<div class="liveInfo">
+
+<div class="label">Name:</div>
+<div id="ticketName" class="name"></div>
+
+<div class="label">TICKET NUMBER:</div>
+<div id="ticketNumber" class="num"></div>
+
+<div class="label" style="margin-top:29px">
+    Trip Details for:
+</div>
+
+<div id="todayLong" class="trip"></div>
+
+<div class="label" style="margin-top:29px">
+    TICKET EXPIRES IN:
+</div>
+
+<div class="expires">
+    <span id="countdown">10</span> Seconds
+</div>
+
+</div>
+
+<div class="badge liveBadge">
+
+<div id="liveTime" class="tm"></div>
+<div id="liveCode" class="code"></div>
+
+</div>
+
+<div class="liveRoute">
+
+<div class="r">
+    <span>PICKUP</span>
+    <i class="dot green"></i>
+    <b class="place">GCorp, Thane</b>
+    <span></span>
+</div>
+
+<div class="r">
+    <span>DROP</span>
+    <i class="dot red"></i>
+    <b class="place">Thane E Stn.</b>
+    <span></span>
+</div>
+
+</div>
+
+<div class="overlay">
+    YOUR TICKET<br>
+    VIEWING HAS<br>
+    EXPIRED
+</div>
+
+</div>
+</div>
+
+<button class="cancel" id="cancelLive">
+    CANCEL TRIP
+</button>
+
+<div class="foot">
+    Cancellation of tickets is allowed only up to
+    30 minutes before the start time.<br>
+    Users cannot make a new booking until the
+    existing booking is cancelled.
+</div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* CURRENT DATE */
+
+const now = new Date();
+
+const dd = String(now.getDate()).padStart(2, '0');
+
+const mm = String(now.getMonth() + 1).padStart(2, '0');
+
+const yyyy = now.getFullYear();
+
+document.getElementById('todayTop').textContent =
+    `${dd}.${mm}.${yyyy}`;
+
+document.getElementById('todayLong').textContent =
+    now.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+    });
+
+
+/* PAGE NAVIGATION */
+
+const pages = [
+    'namePage',
+    'slotsPage',
+    'bookedPage',
+    'livePage'
+];
+
+function show(id) {
+
+    pages.forEach(page => {
+
+        document.getElementById(page)
+            .classList.toggle('active', page === id);
+
+    });
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* BOOKING VARIABLES */
+
+let passenger = '';
+
+let selected = null;
+
+let selectedTime = '';
+
+let ticketNumber = '';
+
+let timer = null;
+
+let ticketViewed = false;
+
+
+/* NAME VALIDATION */
+
+const input = document.getElementById('nameInput');
+
+document.getElementById('continueBtn').onclick = () => {
+
+    const value = input.value.trim();
+
+    if (!value) {
+
+        document.getElementById('error').textContent =
+            'Please enter your name.';
+
+        input.focus();
+
+        return;
+    }
+
+    passenger = value;
+
+    document.getElementById('error').textContent = '';
+
+    show('slotsPage');
+
+};
+
+input.addEventListener('keydown', event => {
+
+    if (event.key === 'Enter') {
+
+        document.getElementById('continueBtn').click();
+
+    }
+
+});
+
+
+/* SHUTTLE TIMINGS */
+
+const times = [
+
+    '6:30 PM',
+    '6:30 PM',
+    '6:30 PM',
+    '6:30 PM',
+
+    '6:30 PM',
+    '6:30 PM',
+
+    '6:45 PM',
+    '6:45 PM',
+    '6:45 PM',
+
+    '7:00 PM',
+    '7:00 PM',
+    '7:00 PM',
+    '7:00 PM',
+
+    '7:30 PM',
+    '7:30 PM',
+
+
+
+];
+
+
+/* CREATE SHUTTLE CARDS */
+
+const grid = document.getElementById('grid');
+
+for (let i = 1; i <= 15; i++) {
+
+    const element = document.createElement('div');
+
+    element.className =
+        'slot ' + (i >= 5 ? 'regular' : '');
+
+    element.innerHTML = `
+
+        <div class="service">
+            ${i <= 4 ? 'FAST SERVICE' : 'REGULAR SERVICE'}
+        </div>
+
+        <div class="stime">
+            ${times[i - 1]}
+        </div>
+
+        <div class="scode">
+            T${i}
+        </div>
+
+    `;
+
+    element.onclick = () => {
+
+        bookShuttle(i);
+
+    };
+
+    grid.appendChild(element);
+
+}
+
+
+/* GENERATE DEMO TICKET NUMBER */
+
+function generateTicketNumber() {
+
+    const date = new Date();
+
+    const datePart =
+        String(date.getDate()).padStart(2, '0') +
+        String(date.getMonth() + 1).padStart(2, '0') +
+        String(date.getFullYear()).slice(-2);
+
+    const randomPart =
+        Math.floor(100000 + Math.random() * 900000);
+
+    return `${datePart}/${randomPart}`;
+
+}
+
+
+/* BOOK SHUTTLE */
+
+function bookShuttle(shuttleNumber) {
+
+    if (selected !== null) {
+
+        alert('Please cancel your existing booking first.');
+
+        return;
+
+    }
+
+    selected = shuttleNumber;
+
+    selectedTime = times[shuttleNumber - 1];
+
+    ticketNumber = generateTicketNumber();
+
+    ticketViewed = false;
+
+    document.getElementById('bookCode').textContent =
+        'T' + selected;
+
+    document.getElementById('bookTime').textContent =
+        selectedTime;
+
+    const [timePart, ampm] = selectedTime.split(' ');
+
+    let [hours, minutes] =
+        timePart.split(':').map(Number);
+
+    if (ampm === 'PM' && hours !== 12) {
+        hours += 12;
+    }
+
+    if (ampm === 'AM' && hours === 12) {
+        hours = 0;
+    }
+
+    const ticketTime = new Date();
+
+    ticketTime.setHours(hours, minutes, 0, 0);
+
+    const viewTime = new Date(
+        ticketTime.getTime() - 10 * 60 * 1000
+    );
+
+    document.getElementById('viewAt').textContent =
+        viewTime.toLocaleTimeString('en-US', {
+            hour: 'numeric',
+            minute: '2-digit'
+        });
+
+    show('bookedPage');
+
+}
+
+
+/* VIEW TICKET */
+
+document.getElementById('viewBtn').onclick = () => {
+
+    if (selected === null) {
+        return;
+    }
+
+    if (ticketViewed) {
+
+        alert('This ticket has already been viewed.');
+
+        return;
+
+    }
+
+    ticketViewed = true;
+
+    document.getElementById('ticketName').textContent =
+        passenger;
+
+    document.getElementById('ticketNumber').textContent =
+        ticketNumber;
+
+    document.getElementById('liveCode').textContent =
+        'T' + selected;
+
+    document.getElementById('liveTime').textContent =
+        selectedTime;
+
+    const ticket = document.getElementById('liveTicket');
+
+    const countdown =
+        document.getElementById('countdown');
+
+    ticket.classList.remove('expired');
+
+    clearInterval(timer);
+
+    let seconds = 10;
+
+    countdown.textContent = seconds;
+
+    show('livePage');
+
+    timer = setInterval(() => {
+
+        seconds--;
+
+        if (seconds > 0) {
+
+            countdown.textContent =
+                String(seconds).padStart(2, '0');
+
+        } else {
+
+            clearInterval(timer);
+
+            timer = null;
+
+            countdown.textContent = '0';
+
+            ticket.classList.add('expired');
+
+        }
+
+    }, 1000);
+
+};
+
+
+/* CANCEL TRIP */
+
+function cancelTrip() {
+
+    if (selected === null) {
+        show('slotsPage');
+        return;
+    }
+
+    const confirmCancel = confirm(
+        'Are you sure you want to cancel your trip?'
+    );
+
+    if (!confirmCancel) {
+        return;
+    }
+
+    clearInterval(timer);
+
+    timer = null;
+
+    selected = null;
+
+    selectedTime = '';
+
+    ticketNumber = '';
+
+    ticketViewed = false;
+
+    document.getElementById('liveTicket')
+        .classList.remove('expired');
+
+    alert('Your trip has been cancelled successfully.');
+
+    show('slotsPage');
+
+}
+
+document.getElementById('cancelBooked').onclick =
+    cancelTrip;
+
+document.getElementById('cancelLive').onclick =
+    cancelTrip;
+
+
+/* LOGOUT */
+
+document.getElementById('logoutBtn').onclick = () => {
+
+    const confirmLogout = confirm(
+        'Are you sure you want to logout?'
+    );
+
+    if (!confirmLogout) {
+        return;
+    }
+
+    clearInterval(timer);
+
+    timer = null;
+
+    passenger = '';
+
+    selected = null;
+
+    selectedTime = '';
+
+    ticketNumber = '';
+
+    ticketViewed = false;
+
+    input.value = '';
+
+    document.getElementById('error').textContent = '';
+
+    document.getElementById('liveTicket')
+        .classList.remove('expired');
+
+    show('namePage');
+
+};
+
+</script>
+
+</body>
+</html>
