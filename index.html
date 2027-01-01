@@ -255,10 +255,39 @@ body {
     margin: 64px 0 42px;
 }
 
+/* OUTER TICKET: rounded/scalloped cut-out edge on BOTH top and bottom */
 .shell {
-    background: white;
-    padding: 27px 20px;
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(#fff, #fff) center / 100% calc(100% - 20px) no-repeat;
+    padding: 20px 20px;
     filter: drop-shadow(0 7px 12px #0002);
+}
+
+/* The half-circles form a visibly curved ticket silhouette, not a straight line. */
+.shell::before,
+.shell::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 20px;
+    pointer-events: none;
+    background: radial-gradient(circle at 10px 10px, #fff 9.5px, transparent 10px)
+        0 0 / 20px 20px repeat-x;
+    z-index: 0;
+}
+
+.shell::before {
+    top: 0;
+}
+
+.shell::after {
+    bottom: 0;
+}
+
+.shell > .ticket {
+    z-index: 1;
 }
 
 .ticket {
@@ -509,30 +538,40 @@ body {
         font-size: 53px;
     }
 
+    /* Compact ticket layout to match the first reference screenshot */
     .title {
-        margin: 54px 0 38px;
+        font-size: 25px;
+        margin: 30px 0 28px;
     }
 
     .shell {
-        padding: 21px 13px;
+        padding: 18px 12px;
     }
 
     .ticket {
-        padding: 28px 21px;
+        min-height: 0;
+        padding: 28px 20px 24px;
     }
 
     .booked {
+        width: 58%;
         font-size: 23px;
+        line-height: 1.15;
     }
 
     .help {
+        width: 58%;
         font-size: 16px;
+        line-height: 1.5;
+        margin-top: 18px;
     }
 
     .badge {
+        top: 36px;
         right: 18px;
         width: 118px;
         height: 118px;
+        padding-top: 14px;
     }
 
     .badge .tm {
@@ -545,6 +584,27 @@ body {
 
     .note {
         font-size: 15px;
+        line-height: 1.45;
+        margin: 22px 0 26px;
+    }
+
+    .view {
+        height: 70px;
+        font-size: 21px;
+    }
+
+    .view small {
+        display: none;
+    }
+
+    .cancel {
+        height: 60px;
+        margin-top: 36px;
+        font-size: 18px;
+    }
+
+    .foot {
+        margin-top: 30px;
     }
 
     .liveInfo {
@@ -695,7 +755,7 @@ body {
 
 <div class="note">
     Note: Your ticket can be viewed for only
-    10 seconds after the button is clicked.
+    3 seconds after the button is clicked.
     VIEW TICKET button to be clicked by
     Security personnel only!
 </div>
@@ -1092,7 +1152,7 @@ document.getElementById('viewBtn').onclick = () => {
 
     clearInterval(timer);
 
-    let seconds = 10;
+    let seconds = 3;
 
     countdown.textContent = seconds;
 
